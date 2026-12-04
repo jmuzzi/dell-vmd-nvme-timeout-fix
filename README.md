@@ -45,6 +45,7 @@ V=$(find /lib/modules/$(uname -r) -name 'vmd.ko*'); zstd -dc "$V" | strings | gr
 
 - Intel VMD controller **`8086:7d0b`** (Meteor Lake). Check with `lspci -nn | grep -i vmd`
 - Confirmed on: **Dell Inspiron 16 Plus 7640** (BIOS 1.15.2, Ubuntu 24.04, kernel 7.0)
+- Reported working by users on: **Dell Inspiron Plus 7440**
 - Likely applies to other Meteor Lake laptops shipping with VMD/RAID enabled by default
 
 ## What does **not** fix it
@@ -73,6 +74,9 @@ Inspiron, but it works (it reads the firmware HII table).
    sudo dpkg -i srvadmin-hapi_*.deb
    sudo dpkg -i command-configure_*.deb
    ```
+   > **Tip — finding the download:** Dell's support site usually does not list DCC for Linux
+   > under Inspiron models. Search instead under a model that has official Dell Linux support,
+   > such as the **Dell Latitude 7440**, and download the Linux packages from there.
 2. Check what your firmware supports (read-only):
    ```bash
    sudo ./scripts/check-system.sh
